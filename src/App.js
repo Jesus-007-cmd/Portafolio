@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import './App.css';
+import retratoProfesional from './retrato-profesional.webp';
 
 const github = 'https://github.com/Jesus-007-cmd';
 const linkedin = 'https://www.linkedin.com/in/jesus-antonio-gutierrez-68a9b36b/';
@@ -76,6 +77,10 @@ function Timeline({data}) {return <div className="timeline">{data.map(([title,pe
 function About(){return <section className="page section">
  <p className="overline">Sobre mí</p><h1>Del diagnóstico al desarrollo.</h1>
  <p className="lead">Trabajo en servicio técnico en Telcel y hago desarrollo web y móvil de manera independiente. La docencia me enseñó a explicar lo complejo en pasos que se pueden poner a prueba.</p>
+ <figure className="portrait-card">
+   <img src={retratoProfesional} width="600" height="800" alt="Retrato profesional de Jesús Antonio Gutiérrez Aguilar" />
+   <figcaption><p className="overline">Ingeniero en Sistemas</p><strong>Jesús Antonio Gutiérrez Aguilar</strong><p>Delicias, Chihuahua</p></figcaption>
+ </figure>
  <Timeline data={career}/>
  <div className="about-note"><h2>Fuera de la pantalla</h2><p>Practico artes marciales. Me gusta lo que enseñan sobre constancia: repetir, ajustar y volver a intentar.</p></div>
  </section>;}
