@@ -10,3 +10,5 @@
 .portrait-card figcaption strong{display:block;font-size:clamp(1.1rem,3.5vw,2rem);line-height:1.15;letter-spacing:-.045em}
 .portrait-card figcaption p:last-child{color:var(--mute);font-size:.9rem;margin:10px 0 0}
 @media(max-width:420px){.portrait-card .overline{font-size:.63rem}.portrait-card figcaption p:last-child{font-size:.78rem}}
+
+.project-actions{margin-top:auto;display:flex;column-gap:14px;row-gap:0;flex-wrap:wrap;align-items:center}

@@ -8,12 +8,20 @@ const linkedin = 'https://www.linkedin.com/in/jesus-antonio-gutierrez-68a9b36b/'
 const cv = '/cv-jesus-gutierrez.pdf';
 
 const projects = [
-  {code:'01', name:'NeoLearnHub', role:'Educación', kind:'Demo web', color:'blue', stack:['Next.js','TypeScript','React'], description:'Plataforma de estudio con cuestionarios bilingües, explicaciones paso a paso y audio educativo.', url:'https://neolearnhub.netlify.app/'},
-  {code:'02', name:'MyChef', role:'Aplicaciones', kind:'Demo web', color:'orange', stack:['React','Vite','Netlify'], description:'Menú interactivo, carrito y selección de mesas. Los pedidos y reservas son simulados.', url:'https://restaurante-react-apl.netlify.app/'},
+  {code:'01', name:'NeoLearnHub', role:'Educación', kind:'Demo web', color:'blue', stack:['Next.js','TypeScript','React'], url:'https://neolearnhub.netlify.app/', hosting:'netlify', description:'Plataforma de estudio con cuestionarios bilingües, explicaciones paso a paso y audio educativo.'},
+  {code:'02', name:'MyChef', role:'Aplicaciones', kind:'Demo web', color:'orange', stack:['React','Vite','Netlify'], url:'https://restaurante-react-apl.netlify.app/', hosting:'netlify', alternate:'https://jolly-croquembouche-d0e47f.netlify.app/', alternateLabel:'Otro despliegue', description:'Menú interactivo, carrito y selección de mesas. Los pedidos y reservas son simulados.'},
   {code:'03', name:'ElephanthIA', role:'Educación', kind:'Investigación en curso', color:'pink', stack:['IA aplicada','Diseño de agentes'], description:'Proyecto doctoral de aprendizaje adaptativo: diagnóstico, tutoría, evaluación y retención. El piloto aún no está desplegado.'},
-  {code:'04', name:'CRUD Brigadas', role:'Retos', kind:'Ejercicio público', color:'green', stack:['JavaScript','CRUD'], description:'Ejercicio de altas, consultas, modificaciones y bajas de registros.', url:'https://jesus-007-cmd.github.io/8CRUD_BRIGADAS/'},
-  {code:'05', name:'Persistencia local', role:'Retos', kind:'Ejercicio público', color:'blue', stack:['JavaScript','localStorage'], description:'Reto de manejo de datos en el navegador con almacenamiento local.', url:'https://jesus-007-cmd.github.io/Eliminacion-de-LocalStorage/'},
-  {code:'06', name:'Dashboard de criptomonedas', role:'Retos', kind:'Reto colaborativo', color:'orange', stack:['JavaScript','Visualización'], description:'Práctica colaborativa que presenta precios y gráficas. No es una herramienta de inversión.', url:'https://jesus-007-cmd.github.io/Dashboard-de-Cryptos/'}
+  {code:'04', name:'Mi Energía MX', role:'Sitios', kind:'Sitio web', color:'green', stack:['Astro','Netlify'], url:'https://my-energy.netlify.app/', hosting:'netlify', description:'Sitio informativo de energía. Este enlace abre la versión publicada en Netlify.'},
+  {code:'05', name:'Troca V4', role:'Juegos', kind:'Demo jugable', color:'blue', stack:['React','Canvas 2D','Netlify'], url:'https://famous-narwhal-dd7580.netlify.app/', hosting:'netlify', alternate:'https://rainbow-halva-4291d4.netlify.app/', alternateLabel:'Prototipo inicial', description:'Juego de conducción con una misión de búsqueda, controles táctiles y récord local. El radar es simulado; no es una integración oficial.'},
+  {code:'06', name:'Sigue tu auto', role:'Juegos', kind:'Minijuego', color:'orange', stack:['JavaScript','Netlify'], url:'https://zippy-mochi-300fa6.netlify.app/', hosting:'netlify', description:'Reto de observación: sigue un auto y toca el lugar donde lo viste por última vez.'},
+  {code:'07', name:'Aprende con preguntas', role:'Educación', kind:'Proyecto anterior', color:'pink', stack:['React','Netlify'], url:'https://aprendepreguntass.netlify.app/', hosting:'netlify', description:'Una práctica anterior de aprendizaje con preguntas, separada de NeoLearnHub.'},
+  {code:'08', name:'Condimentos del Río', role:'Sitios', kind:'Proyecto sin demo pública', color:'orange', stack:['Catálogo','Comercio'], availability:'Pendiente de publicar', description:'Proyecto de catálogo digital para el negocio familiar de condimentos. El sitio todavía no tiene un despliegue público funcional.'},
+  {code:'09', name:'CRUD Brigadas', role:'Retos', kind:'Ejercicio público', color:'green', stack:['JavaScript','CRUD'], url:'https://jesus-007-cmd.github.io/8CRUD_BRIGADAS/', source:'https://github.com/Jesus-007-cmd/8CRUD_BRIGADAS', description:'Ejercicio de altas, consultas, modificaciones y bajas de registros.'},
+  {code:'10', name:'Persistencia local', role:'Retos', kind:'Ejercicio público', color:'blue', stack:['JavaScript','localStorage'], url:'https://jesus-007-cmd.github.io/Eliminacion-de-LocalStorage/', source:'https://github.com/Jesus-007-cmd/Eliminacion-de-LocalStorage', description:'Reto de manejo de datos en el navegador con almacenamiento local.'},
+  {code:'11', name:'Dashboard de criptomonedas', role:'Retos', kind:'Reto colaborativo', color:'orange', stack:['JavaScript','Visualización'], url:'https://jesus-007-cmd.github.io/Dashboard-de-Cryptos/', description:'Práctica colaborativa que presenta precios y gráficas. No es una herramienta de inversión.'},
+  {code:'12', name:'Consumo de API con Fetch', role:'Retos', kind:'Reto colaborativo', color:'green', stack:['JavaScript','Fetch'], source:'https://github.com/RoRo2023/Uso-de-fetch-en-sus-equipos', description:'Práctica en equipo para consultar una API y presentar la respuesta en una tabla.'},
+  {code:'13', name:'Landing de práctica', role:'Retos', kind:'Ejercicio público', color:'pink', stack:['HTML','CSS'], url:'https://jesus-007-cmd.github.io/tarea6/', source:'https://github.com/Jesus-007-cmd/tarea6', description:'Uno de mis primeros ejercicios de interfaces web, con HTML y estilos CSS.'},
+  {code:'14', name:'Interfaz musical', role:'Retos', kind:'Ejercicio público', color:'green', stack:['HTML','CSS','Netlify'], url:'https://neon-faun-a92a60.netlify.app/', hosting:'netlify', description:'Reto de maquetación de una interfaz musical. No es un servicio de streaming ni una app oficial.'}
 ];
 const nav = [['/','Inicio'],['/Portafolio','Proyectos'],['/Acercademi','Sobre mí'],['/Curriculum','Currículum']];
 
@@ -35,17 +43,21 @@ function Card({project:p}) {return <article className="project">
  <Artwork project={p}/>
  <div className="project-body"><p className="overline">{p.kind}</p><h3>{p.name}</h3><p>{p.description}</p>
  <div className="tags">{p.stack.map(s=><Tag key={s}>{s}</Tag>)}</div>
- {p.url ? <a className="project-link" href={p.url} target="_blank" rel="noreferrer" aria-label={'Abrir '+p.name+' en otra pestaña'}>Abrir {p.role==='Retos'?'reto':'demo'} <span aria-hidden="true">↗</span></a>
- : <span className="project-link quiet">Sin demo pública</span>}
+ <div className="project-actions">
+  {p.url && <a className="project-link" href={p.url} target="_blank" rel="noreferrer" aria-label={'Abrir '+p.name+' en otra pestaña'}>{p.role==='Sitios'?'Abrir sitio':p.role==='Juegos'?'Jugar':p.role==='Retos'?'Abrir reto':'Abrir demo'} <span aria-hidden="true">↗</span></a>}
+  {p.source && <a className="project-link" href={p.source} target="_blank" rel="noreferrer" aria-label={'Ver código de '+p.name+' en GitHub'}>Ver código ↗</a>}
+  {p.alternate && <a className="project-link" href={p.alternate} target="_blank" rel="noreferrer" aria-label={p.alternateLabel+' de '+p.name}>{p.alternateLabel} ↗</a>}
+  {!p.url && !p.source && <span className="project-link quiet">{p.availability||'Sin demo pública'}</span>}
+ </div>
  </div></article>;}
 function Projects({compact=false}) {
  const [category,setCategory]=useState('Todo');
- const shown=compact?projects.slice(0,3):projects.filter(p=>category==='Todo'||p.role===category);
+ const shown=compact?projects.slice(0,3):projects.filter(p=>category==='Todo'||p.role===category||(category==='Netlify'&&p.hosting==='netlify'));
  return <section className={compact?'section':'section page'} aria-labelledby="project-title">
    <p className="overline">Proyectos y prácticas</p><h2 id="project-title">{compact?'Trabajo seleccionado':'Portafolio'}</h2>
    <p className="intro">Aplicaciones, investigación y retos. Aquí solo aparecen las piezas que puedo compartir.</p>
-   {!compact&&<div className="filters" aria-label="Filtrar proyectos">{['Todo','Aplicaciones','Educación','Retos'].map(f=><button key={f} type="button" aria-pressed={f===category} onClick={()=>setCategory(f)}>{f}</button>)}</div>}
-   <div className="projects">{shown.map(p=><Card key={p.code} project={p}/>)}</div>
+   {!compact&&<div className="filters" aria-label="Filtrar proyectos">{['Todo','Netlify','Aplicaciones','Educación','Juegos','Sitios','Retos'].map(f=><button key={f} type="button" aria-pressed={f===category} onClick={()=>setCategory(f)}>{f}</button>)}</div>}
+   <div className="projects" aria-live={compact ? undefined : "polite"}>{shown.map(p=><Card key={p.code} project={p}/>)}</div>
    {compact&&<div className="actions"><Button to="/Portafolio">Ver todos los proyectos →</Button></div>}
  </section>;
 }
