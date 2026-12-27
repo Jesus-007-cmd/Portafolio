@@ -6,7 +6,7 @@ import ProjectArtwork from './PortfolioArtwork';
 import {featured,additional,archive} from './portfolio-projects';
 
 const github='https://github.com/Jesus-007-cmd';
-const linkedin='https://www.linkedin.com/in/jesus-antonio-gutierrez-68a9b36b/';
+const linkedin='https://www.linkedin.com/in/jes%C3%BAs-antonio-guti%C3%A9rrez-aguilar-68a9b36b/';
 const cv='/cv-jesus-gutierrez.pdf';
 const nav=[['/','Inicio'],['/Portafolio','Proyectos'],['/Acercademi','Sobre mí'],['/Curriculum','Currículum']];
 const technologies=['React','Next.js','TypeScript','JavaScript','React Native / Expo','Node.js','Python / Django','SQL','Git / GitHub','Netlify','WebGL / Three.js','Excel / VBA','Java / POO (experiencia previa)'];
