@@ -1,80 +1,79 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import {useEffect,useState} from 'react';
+import {Link,NavLink,useLocation} from 'react-router-dom';
 import './App.css';
 import retratoProfesional from './retrato-profesional.webp';
+import ProjectArtwork from './PortfolioArtwork';
+import {featured,additional,archive} from './portfolio-projects';
 
-const github = 'https://github.com/Jesus-007-cmd';
-const linkedin = 'https://www.linkedin.com/in/jesus-antonio-gutierrez-68a9b36b/';
-const cv = '/cv-jesus-gutierrez.pdf';
-
-const projects = [
-  {code:'01', name:'NeoLearnHub', role:'Educación', kind:'Demo web', color:'blue', stack:['Next.js','TypeScript','React'], url:'https://neolearnhub.netlify.app/', hosting:'netlify', description:'Plataforma de estudio con cuestionarios bilingües, explicaciones paso a paso y audio educativo.'},
-  {code:'02', name:'MyChef', role:'Aplicaciones', kind:'Demo web', color:'orange', stack:['React','Vite','Netlify'], url:'https://restaurante-react-apl.netlify.app/', hosting:'netlify', alternate:'https://jolly-croquembouche-d0e47f.netlify.app/', alternateLabel:'Otro despliegue', description:'Menú interactivo, carrito y selección de mesas. Los pedidos y reservas son simulados.'},
-  {code:'03', name:'ElephanthIA', role:'Educación', kind:'Investigación en curso', color:'pink', stack:['IA aplicada','Diseño de agentes'], description:'Proyecto doctoral de aprendizaje adaptativo: diagnóstico, tutoría, evaluación y retención. El piloto aún no está desplegado.'},
-  {code:'04', name:'Mi Energía MX', role:'Sitios', kind:'Sitio web', color:'green', stack:['Astro','Netlify'], url:'https://my-energy.netlify.app/', hosting:'netlify', description:'Sitio informativo de energía. Este enlace abre la versión publicada en Netlify.'},
-  {code:'05', name:'Troca V4', role:'Juegos', kind:'Demo jugable', color:'blue', stack:['React','Canvas 2D','Netlify'], url:'https://famous-narwhal-dd7580.netlify.app/', hosting:'netlify', alternate:'https://rainbow-halva-4291d4.netlify.app/', alternateLabel:'Prototipo inicial', description:'Juego de conducción con una misión de búsqueda, controles táctiles y récord local. El radar es simulado; no es una integración oficial.'},
-  {code:'06', name:'Sigue tu auto', role:'Juegos', kind:'Minijuego', color:'orange', stack:['JavaScript','Netlify'], url:'https://zippy-mochi-300fa6.netlify.app/', hosting:'netlify', description:'Reto de observación: sigue un auto y toca el lugar donde lo viste por última vez.'},
-  {code:'07', name:'Aprende con preguntas', role:'Educación', kind:'Proyecto anterior', color:'pink', stack:['React','Netlify'], url:'https://aprendepreguntass.netlify.app/', hosting:'netlify', description:'Una práctica anterior de aprendizaje con preguntas, separada de NeoLearnHub.'},
-  {code:'08', name:'Condimentos del Río', role:'Sitios', kind:'Proyecto sin demo pública', color:'orange', stack:['Catálogo','Comercio'], availability:'Pendiente de publicar', description:'Proyecto de catálogo digital para el negocio familiar de condimentos. El sitio todavía no tiene un despliegue público funcional.'},
-  {code:'09', name:'CRUD Brigadas', role:'Retos', kind:'Ejercicio público', color:'green', stack:['JavaScript','CRUD'], url:'https://jesus-007-cmd.github.io/8CRUD_BRIGADAS/', source:'https://github.com/Jesus-007-cmd/8CRUD_BRIGADAS', description:'Ejercicio de altas, consultas, modificaciones y bajas de registros.'},
-  {code:'10', name:'Persistencia local', role:'Retos', kind:'Ejercicio público', color:'blue', stack:['JavaScript','localStorage'], url:'https://jesus-007-cmd.github.io/Eliminacion-de-LocalStorage/', source:'https://github.com/Jesus-007-cmd/Eliminacion-de-LocalStorage', description:'Reto de manejo de datos en el navegador con almacenamiento local.'},
-  {code:'11', name:'Dashboard de criptomonedas', role:'Retos', kind:'Reto colaborativo', color:'orange', stack:['JavaScript','Visualización'], url:'https://jesus-007-cmd.github.io/Dashboard-de-Cryptos/', description:'Práctica colaborativa que presenta precios y gráficas. No es una herramienta de inversión.'},
-  {code:'12', name:'Consumo de API con Fetch', role:'Retos', kind:'Reto colaborativo', color:'green', stack:['JavaScript','Fetch'], source:'https://github.com/RoRo2023/Uso-de-fetch-en-sus-equipos', description:'Práctica en equipo para consultar una API y presentar la respuesta en una tabla.'},
-  {code:'13', name:'Landing de práctica', role:'Retos', kind:'Ejercicio público', color:'pink', stack:['HTML','CSS'], url:'https://jesus-007-cmd.github.io/tarea6/', source:'https://github.com/Jesus-007-cmd/tarea6', description:'Uno de mis primeros ejercicios de interfaces web, con HTML y estilos CSS.'},
-  {code:'14', name:'Interfaz musical', role:'Retos', kind:'Ejercicio público', color:'green', stack:['HTML','CSS','Netlify'], url:'https://neon-faun-a92a60.netlify.app/', hosting:'netlify', description:'Reto de maquetación de una interfaz musical. No es un servicio de streaming ni una app oficial.'}
-];
-const nav = [['/','Inicio'],['/Portafolio','Proyectos'],['/Acercademi','Sobre mí'],['/Curriculum','Currículum']];
-
-function Tag({children}) {return <span className="tag">{children}</span>;}
-function Button({to, href, children, primary=false, download=false}) {
- const className = 'button' + (primary ? ' primary' : '');
- if (to) return <Link className={className} to={to}>{children}</Link>;
- return <a className={className} href={href} download={download || undefined}
-   {...(href.startsWith('https://') ? {target:'_blank', rel:'noreferrer'} : {})}>{children}</a>;
+const github='https://github.com/Jesus-007-cmd';
+const linkedin='https://www.linkedin.com/in/jesus-antonio-gutierrez-68a9b36b/';
+const cv='/cv-jesus-gutierrez.pdf';
+const nav=[['/','Inicio'],['/Portafolio','Proyectos'],['/Acercademi','Sobre mí'],['/Curriculum','Currículum']];
+const technologies=['React','Next.js','TypeScript','JavaScript','React Native / Expo','Node.js','Python / Django','SQL','Git / GitHub','Netlify','WebGL / Three.js','Excel / VBA','Java / POO (experiencia previa)'];
+function Tag({children}){return <span className="tag">{children}</span>}
+function Button({to,href,children,primary=false,download=false}) {
+ const className='button'+(primary?' primary':'');
+ if(to)return <Link to={to} className={className}>{children}</Link>;
+ return <a className={className} href={href} download={download||undefined} {...(href.startsWith('https://')?{target:'_blank',rel:'noopener noreferrer'}:{})}>{children}</a>;
 }
-function Artwork({project}) {
- return <div className={'art '+project.color} aria-hidden="true">
-   <div className="art-grid"/><div className="art-index">{project.code}</div>
-   <div className="art-window"><div className="art-lights">•••</div><div className="art-layout">
-   <span/><div><b/><b/><b/></div></div></div>
- </div>;
-}
-function Card({project:p}) {return <article className="project">
- <Artwork project={p}/>
- <div className="project-body"><p className="overline">{p.kind}</p><h3>{p.name}</h3><p>{p.description}</p>
- <div className="tags">{p.stack.map(s=><Tag key={s}>{s}</Tag>)}</div>
- <div className="project-actions">
-  {p.url && <a className="project-link" href={p.url} target="_blank" rel="noreferrer" aria-label={'Abrir '+p.name+' en otra pestaña'}>{p.role==='Sitios'?'Abrir sitio':p.role==='Juegos'?'Jugar':p.role==='Retos'?'Abrir reto':'Abrir demo'} <span aria-hidden="true">↗</span></a>}
-  {p.source && <a className="project-link" href={p.source} target="_blank" rel="noreferrer" aria-label={'Ver código de '+p.name+' en GitHub'}>Ver código ↗</a>}
-  {p.alternate && <a className="project-link" href={p.alternate} target="_blank" rel="noreferrer" aria-label={p.alternateLabel+' de '+p.name}>{p.alternateLabel} ↗</a>}
-  {!p.url && !p.source && <span className="project-link quiet">{p.availability||'Sin demo pública'}</span>}
+function Tags({items}) {return <div className="tags">{items.map(x=><Tag key={x}>{x}</Tag>)}</div>}
+function ProjectLinks({p}){return <div className="project-links">
+ {p.url&&<a className="project-cta" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={(p.cta||'Abrir demo')+' de '+p.name+' en otra pestaña'}>{p.cta||'Abrir demo'} <span aria-hidden="true">↗</span></a>}
+ {p.source&&<a className="text-link" href={p.source} target="_blank" rel="noopener noreferrer" aria-label={'Ver código de '+p.name+' en GitHub'}>Ver código ↗</a>}
+ {p.alternate&&<a className="text-link" href={p.alternate} target="_blank" rel="noopener noreferrer" aria-label={p.alternateLabel+' de '+p.name}>{p.alternateLabel} ↗</a>}
+ {!p.url&&!p.source&&<span className="quiet">Sin demo pública verificada</span>}
+ </div>;}
+function ProjectCard({p,index}){return <article className={'project-card project-'+p.id}>
+ <ProjectArtwork project={p}/>
+ <div className="project-body"><div className="project-kicker"><span className="number">0{index+1}</span><span className="badge"><i/>{p.status}</span></div>
+ <h3>{p.name}</h3><p className="project-intro">{p.intro}</p>
+ <p className="use"><strong>Caso de uso</strong> {p.use}</p>
+ <ul className="feature-list">{p.features.map(x=><li key={x}>{x}</li>)}</ul>
+ <Tags items={p.stack}/>
+ <ProjectLinks p={p}/>{p.note&&<p className="project-note">{p.note}</p>}
  </div>
- </div></article>;}
-function Projects({compact=false}) {
+ </article>}
+function SmallCard({p}){return <article className="small-card">
+ <span className="badge"><i/>{p.status}</span><h3>{p.name}</h3><p>{p.intro}</p>
+ <Tags items={p.stack}/><ProjectLinks p={p}/>{p.note&&<p className="project-note">{p.note}</p>}
+ </article>}
+function Projects({compact=false}){
  const [category,setCategory]=useState('Todo');
- const shown=compact?projects.slice(0,3):projects.filter(p=>category==='Todo'||p.role===category||(category==='Netlify'&&p.hosting==='netlify'));
- return <section className={compact?'section':'section page'} aria-labelledby="project-title">
-   <p className="overline">Proyectos y prácticas</p><h2 id="project-title">{compact?'Trabajo seleccionado':'Portafolio'}</h2>
-   <p className="intro">Aplicaciones, investigación y retos. Aquí solo aparecen las piezas que puedo compartir.</p>
-   {!compact&&<div className="filters" aria-label="Filtrar proyectos">{['Todo','Netlify','Aplicaciones','Educación','Juegos','Sitios','Retos'].map(f=><button key={f} type="button" aria-pressed={f===category} onClick={()=>setCategory(f)}>{f}</button>)}</div>}
-   <div className="projects" aria-live={compact ? undefined : "polite"}>{shown.map(p=><Card key={p.code} project={p}/>)}</div>
-   {compact&&<div className="actions"><Button to="/Portafolio">Ver todos los proyectos →</Button></div>}
+ const filter=p=>category==='Todo'||p.category===category||(category==='Netlify'&&Boolean(p.url&&p.url.includes('netlify.app')));
+ const shown=compact?featured.slice(0,3):featured.filter(filter);
+ const other=additional.filter(filter), early=archive.filter(filter);
+ return <section className={'section '+(compact?'':'page')} aria-labelledby="project-title">
+ <p className="eyebrow"><span className="dot"/> Proyectos seleccionados</p>
+ {compact?<h2 id="project-title">De la idea a la experiencia.</h2>:<h1 id="project-title">Proyectos que puedes explorar.</h1>}
+ <p className="section-intro">Aplicaciones reales y prototipos interactivos. Cada caso explica qué problema aborda, qué puede probarse y en qué etapa se encuentra.</p>
+ {!compact&&<div className="filters" aria-label="Filtrar proyectos">{['Todo','Juegos','Educación','Aplicaciones','Sitios','Retos','Netlify'].map(f=><button key={f} type="button" aria-pressed={f===category} onClick={()=>setCategory(f)}>{f}</button>)}</div>}
+ <div className="featured-grid" aria-live={compact?undefined:'polite'}>{shown.map(p=><ProjectCard key={p.id} p={p} index={featured.indexOf(p)}/>)}</div>
+ {compact?<div className="actions"><Button to="/Portafolio">Ver portafolio completo →</Button></div>:<>
+ {other.length>0&&<section className="other-section" aria-labelledby="other-title"><div className="section-label"><h2 id="other-title">Otros proyectos</h2><span>Web, comercio y sistemas de gestión</span></div><div className="small-grid">{other.map(p=><SmallCard p={p} key={p.id}/>)}</div></section>}
+ <details className="archive" key={category} open={category==='Retos'?true:undefined}>
+ <summary><span><span className="eyebrow">Mi recorrido</span><strong>Evolución · primeros proyectos ({early.length})</strong><span className="archive-subtitle">Ejercicios y prototipos que forman parte de mi aprendizaje. Los conservo para mostrar cómo evolucioné.</span></span><span className="archive-toggle" aria-hidden="true">+</span></summary>
+ <div className="small-grid archive-grid">{early.map(p=><SmallCard p={p} key={p.id}/>)}{!early.length&&<p className="quiet">No hay proyectos previos para este filtro.</p>}</div></details>
+ </>}
  </section>;
 }
+function Workflow(){return <section className="workflow" aria-labelledby="workflow-title"><div><p className="eyebrow"><span className="dot"/> Cómo trabajo</p><h2 id="workflow-title">IA al servicio de la ingeniería.</h2><p>Uso herramientas de inteligencia artificial para acelerar el prototipado, la revisión de código y las pruebas, con criterio técnico sobre la arquitectura y los resultados.</p></div><div className="workflow-steps">
+ <article><span>01</span><h3>Entender</h3><p>Definir el caso de uso, los usuarios y qué necesitamos comprobar.</p></article>
+ <article><span>02</span><h3>Construir</h3><p>Interfaces responsivas, integración de APIs y componentes reutilizables.</p></article>
+ <article><span>03</span><h3>Verificar</h3><p>Probar flujos, dispositivos y versiones antes de desplegar.</p></article>
+ </div></section>}
 function Home(){return <>
- <section className="hero" aria-labelledby="hero-title">
- <div><p className="overline">Ingeniero en Sistemas · Delicias, Chihuahua</p>
- <h1 id="hero-title">Jesús Antonio<br/><span>Gutiérrez Aguilar</span></h1>
- <p className="lead">Desarrollo aplicaciones web y automatizo tareas que le quitan tiempo a los equipos.</p>
- <div className="actions"><Button to="/Portafolio" primary>Ver proyectos →</Button><Button href={cv} download>Descargar CV ↓</Button></div></div>
- <div className="hero-panel"><p className="overline">Mi perfil</p><div className="hero-initials" aria-hidden="true">JG<span>.</span></div>
- <div className="panel-bottom"><span>Desarrollo full stack</span><span>Automatización</span><span>IA aplicada</span></div></div>
- </section>
- <section className="stats" aria-label="Resumen de trayectoria"><div><strong>15 años</strong><span>de trayectoria en Telcel</span></div><div><strong>Desde 2023</strong><span>desarrollo web y móvil independiente</span></div><div><strong>9.89/10</strong><span>promedio de maestría en UNIR</span></div></section>
- <Projects compact/>
- </>;}
+ <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow"><span className="dot"/> Ingeniería de software · México</p>
+ <h1 id="hero-title">Jesús Antonio<br/><span>Gutiérrez Aguilar.</span></h1>
+ <p className="hero-role">Desarrollo Full Stack <span>·</span> Automatización <span>·</span> IA aplicada</p>
+ <p className="lead">Desarrollo aplicaciones y experiencias interactivas. Transformo ideas en prototipos funcionales, iterando con herramientas de IA, pruebas y un enfoque centrado en las personas.</p>
+ <div className="actions"><Button to="/Portafolio" primary>Explorar proyectos →</Button><Button href={cv} download>CV en PDF ↓</Button></div>
+ <p className="hero-location">Delicias, Chihuahua, México</p></div>
+ <aside className="profile-card"><div className="profile-photo"><img src={retratoProfesional} alt="Retrato profesional de Jesús Antonio Gutiérrez Aguilar" width="600" height="800"/><div className="photo-label">Perfil profesional</div></div><div className="profile-info"><p className="eyebrow">Mi enfoque</p><strong>Resolver. Construir. Mejorar.</strong><div className="profile-tags"><Tag>Interfaces</Tag><Tag>APIs REST</Tag><Tag>Automatización</Tag><Tag>IA generativa</Tag></div></div></aside></section>
+ <section className="stats" aria-label="Resumen de trayectoria"><div><strong>15 años</strong><span>en telecomunicaciones y servicio técnico</span></div><div><strong>Desde 2023</strong><span>desarrollo web y móvil independiente</span></div><div><strong>9.89/10</strong><span>promedio de maestría en UNIR</span></div></section>
+ <Projects compact/><Workflow/>
+ </>}
 const career=[
- ['Servicio técnico · Telcel','Desde 2011','Diagnóstico, documentación y mejora de procesos en telecomunicaciones. Automatización de reportes y controles en Excel y VBA.'],
+ ['Ingeniería de servicio · Telecomunicaciones','Desde 2011','Diagnóstico, documentación y mejora de procesos técnicos. Automatización de reportes y controles en Excel y VBA.'],
  ['Desarrollo web y móvil · Independiente','Desde 2023','Diseño de interfaces responsivas, integración de APIs y publicación de aplicaciones web.'],
  ['Docencia universitaria','2005–2017','Clases en cinco instituciones, con experiencia en programación, redes y sistemas operativos.']
 ];
@@ -85,32 +84,13 @@ const education=[
  ['Ingeniería en Sistemas Computacionales','Instituto Tecnológico de Ciudad Delicias · 2000–2005','Formación profesional en ingeniería y desarrollo de sistemas.'],
  ['Critical Career Skills – Generative AI Foundations','Certiport (Pearson VUE) · Certificación','Fundamentos de inteligencia artificial generativa.']
 ];
-function Timeline({data}) {return <div className="timeline">{data.map(([title,period,summary])=><article key={title}><p className="overline">{period}</p><h3>{title}</h3><p>{summary}</p></article>)}</div>;}
-function About(){return <section className="page section">
- <p className="overline">Sobre mí</p><h1>Del diagnóstico al desarrollo.</h1>
- <p className="lead">Trabajo en servicio técnico en Telcel y hago desarrollo web y móvil de manera independiente. La docencia me enseñó a explicar lo complejo en pasos que se pueden poner a prueba.</p>
- <figure className="portrait-card">
-   <img src={retratoProfesional} width="600" height="800" alt="Retrato profesional de Jesús Antonio Gutiérrez Aguilar" />
-   <figcaption><p className="overline">Ingeniero en Sistemas</p><strong>Jesús Antonio Gutiérrez Aguilar</strong><p>Delicias, Chihuahua</p></figcaption>
- </figure>
- <Timeline data={career}/>
- <div className="about-note"><h2>Fuera de la pantalla</h2><p>Practico artes marciales. Me gusta lo que enseñan sobre constancia: repetir, ajustar y volver a intentar.</p></div>
- </section>;}
-function Resume(){return <section className="page section">
- <p className="overline">Trayectoria y formación</p><h1>Currículum</h1>
- <p className="lead">Desarrollo full stack, automatización e IA aplicada.</p>
- <div className="actions"><Button href={cv} download primary>Descargar CV en PDF ↓</Button><Button href={linkedin}>Perfil de LinkedIn ↗</Button></div>
- <h2>Experiencia</h2><Timeline data={career}/><h2>Formación y certificaciones</h2><Timeline data={education}/>
- <h2>Tecnologías</h2><div className="tags">{['React','Next.js','TypeScript','React Native','Node.js','Python / Django','SQL','GitHub','Netlify','Excel / VBA'].map(s=><Tag key={s}>{s}</Tag>)}</div>
- </section>;}
+function Timeline({data}){return <div className="timeline">{data.map(([title,period,summary])=><article key={title}><p className="eyebrow">{period}</p><h3>{title}</h3><p>{summary}</p></article>)}</div>}
+function About(){return <section className="section page"><p className="eyebrow"><span className="dot"/> Sobre mí</p><h1>Del diagnóstico al desarrollo.</h1><p className="lead">Soy ingeniero en sistemas computacionales. Mi trayectoria en telecomunicaciones me enseñó a diagnosticar, documentar y mejorar procesos; la docencia, a explicar lo complejo. En mis proyectos independientes aplico esas habilidades al desarrollo web y móvil.</p><figure className="portrait-card"><img src={retratoProfesional} width="600" height="800" alt="Retrato profesional de Jesús Antonio Gutiérrez Aguilar"/><figcaption><p className="eyebrow">Ingeniero en Sistemas</p><strong>Jesús Antonio Gutiérrez Aguilar</strong><p>Delicias, Chihuahua · México</p></figcaption></figure><h2>Experiencia</h2><Timeline data={career}/><div className="about-note"><h2>Fuera de la pantalla</h2><p>Practico artes marciales. Me gusta lo que enseñan sobre constancia: repetir, ajustar y volver a intentar.</p></div><Workflow/></section>}
+function Resume(){return <section className="section page"><p className="eyebrow"><span className="dot"/> Trayectoria y formación</p><h1>Currículum</h1><p className="lead">Desarrollo full stack, automatización e IA aplicada.</p><div className="actions"><Button href={cv} download primary>Descargar CV en PDF ↓</Button><Button href={linkedin}>Perfil de LinkedIn ↗</Button></div><h2>Experiencia</h2><Timeline data={career}/><h2>Formación y certificaciones</h2><Timeline data={education}/><h2>Tecnologías</h2><Tags items={technologies}/><p className="quiet language-note">Español nativo. Inglés de lectura técnica; conversación en desarrollo.</p><Button to="/Portafolio">Ver proyectos y demostraciones →</Button></section>}
 export default function App(){
- const {pathname}=useLocation();
- const path=pathname.replace(/\/$/,'').toLowerCase();
+ const {pathname}=useLocation();const path=pathname.replace(/\/$/,'').toLowerCase();
  useEffect(()=>{window.scrollTo(0,0);const names={'/portafolio':'Proyectos','/acercademi':'Sobre mí','/curriculum':'Currículum'};document.title=(names[path]?names[path]+' | ':'')+'Jesús Antonio Gutiérrez Aguilar';},[path]);
- const body = path==='/portafolio'?<Projects key={path}/>:path==='/acercademi'?<About/>:path==='/curriculum'?<Resume/>:<Home/>;
- return <><a className="skip" href="#contenido">Saltar al contenido</a>
- <header className="header"><div className="header-inner"><Link className="brand" to="/" aria-label="Jesús Gutiérrez, inicio">JG<span>.</span></Link>
- <nav aria-label="Navegación principal">{nav.map(([to,name])=><NavLink key={to} to={to} end={to==='/'}>{name}</NavLink>)}</nav></div></header>
- <main className="wrap" id="contenido">{body}</main>
- <footer className="footer"><div className="wrap footer-inner"><div><strong>Jesús Antonio Gutiérrez Aguilar</strong><p>Delicias, Chihuahua · México</p></div><div className="actions"><Button href={github}>GitHub ↗</Button><Button href={linkedin}>LinkedIn ↗</Button></div></div></footer></>;
+ const body=path==='/portafolio'?<Projects key={path}/>:path==='/acercademi'?<About/>:path==='/curriculum'?<Resume/>:<Home/>;
+ return <><a className="skip" href="#contenido">Saltar al contenido</a><header className="header"><div className="header-inner"><Link className="brand" to="/" aria-label="Jesús Gutiérrez, inicio"><span className="brand-mark">JG<span>.</span></span><span className="brand-name">PORTAFOLIO</span></Link><nav aria-label="Navegación principal">{nav.map(([to,name])=><NavLink key={to} to={to} end={to==='/'}>{name}</NavLink>)}</nav></div></header>
+ <main className="wrap" id="contenido">{body}</main><footer className="footer"><div className="wrap footer-inner"><div><strong>Jesús Antonio Gutiérrez Aguilar</strong><p>Delicias, Chihuahua · México</p></div><div className="actions"><Button href={github}>GitHub ↗</Button><Button href={linkedin}>LinkedIn ↗</Button></div></div></footer></>
 }
