@@ -17,6 +17,13 @@ function Button({to,href,children,primary=false,download=false}) {
  return <a className={className} href={href} download={download||undefined} {...(href.startsWith('https://')?{target:'_blank',rel:'noopener noreferrer'}:{})}>{children}</a>;
 }
 function Tags({items}) {return <div className="tags">{items.map(x=><Tag key={x}>{x}</Tag>)}</div>}
+function ProjectVariants({p}){return <details className="project-variants">
+ <summary><span>Explorar ediciones ({p.variants.length})</span><span className="variant-toggle" aria-hidden="true">+</span></summary>
+ <div className="variant-list">{p.variants.map(v=><div className="variant-item" key={v.url}>
+ <a href={v.url} target="_blank" rel="noopener noreferrer" className="text-link">{v.name} ↗</a><p>{v.use}</p>
+ {v.extras&&<div className="variant-extras">{v.extras.map(e=><a className="text-link" key={e.url} href={e.url} target="_blank" rel="noopener noreferrer">{e.name} ↗</a>)}</div>}
+ </div>)}</div>
+ </details>}
 function ProjectLinks({p}){return <div className="project-links">
  {p.url&&<a className="project-cta" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={(p.cta||'Abrir demo')+' de '+p.name+' en otra pestaña'}>{p.cta||'Abrir demo'} <span aria-hidden="true">↗</span></a>}
  {p.source&&<a className="text-link" href={p.source} target="_blank" rel="noopener noreferrer" aria-label={'Ver código de '+p.name+' en GitHub'}>Ver código ↗</a>}
@@ -30,7 +37,7 @@ function ProjectCard({p,index}){return <article className={'project-card project
  <p className="use"><strong>Caso de uso</strong> {p.use}</p>
  <ul className="feature-list">{p.features.map(x=><li key={x}>{x}</li>)}</ul>
  <Tags items={p.stack}/>
- <ProjectLinks p={p}/>{p.note&&<p className="project-note">{p.note}</p>}
+ <ProjectLinks p={p}/>{p.variants&&<ProjectVariants p={p}/>} {p.note&&<p className="project-note">{p.note}</p>}
  </div>
  </article>}
 function SmallCard({p}){return <article className="small-card">

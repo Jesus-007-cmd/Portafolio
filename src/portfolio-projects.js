@@ -6,7 +6,7 @@ export const featured = [
   {
     id:'guaguau', name:'Aprende con Guaguau', category:'Educación', status:'Prueba cerrada · demo web', color:'mint', art:'guaguau',
     intro:'Aprender jugando: palabras, sílabas, colores y números.',
-    use:'Diseñado para niños pequeños y familias que quieren practicar lectura inicial de forma lúdica.',
+    use:'Diseñado para niños pequeños y familias que quieren practicar lectura inicial de forma lúdica. Su formato de retos y retroalimentación podría adaptarse a capacitación empresarial; ese uso aún no está implementado.',
     features:['Dos carreras con perspectiva 3D y controles táctiles','Voz en español por sílabas, retroalimentación y velocidad ajustable','Taller interactivo de palabras y actividades educativas'],
     stack:['React','Three.js','WebGL','Netlify'],
     url:'https://deploy-preview-1--aprende-con-guaguau-1.netlify.app/?saltos=45e4f767af',
@@ -15,11 +15,18 @@ export const featured = [
   {
     id:'troca', name:'Troca Norte 3D', category:'Juegos', status:'Demo jugable', color:'blue', art:'race',
     intro:'Un entorno de conducción interactivo que conecta juego, simulación y experiencia de usuario.',
-    use:'Explorar escenarios, practicar conducción, competir por puntos o compartir salas en una experiencia web.',
+    use:'Explorar escenarios, practicar conducción y competir. Las cuatro ediciones ilustran usos de gamificación, advergaming y recorridos virtuales.',
     features:['Garaje con vehículos y visualización 360°','Manejo libre, carrera por puntos y cámaras seleccionables','Arena multijugador como demo, entrada por QR o código'],
     stack:['React','WebGL','JavaScript','Netlify'],
     url:'https://snazzy-bienenstitch-981676.netlify.app/',
-    cta:'Jugar en el navegador', note:'Simulación independiente; no es un servicio oficial ni usa ubicación real.'
+    cta:'Jugar versión original',
+    variants:[
+      {name:'Original · Troca Norte 3D',url:'https://snazzy-bienenstitch-981676.netlify.app/',use:'Manejo libre, carreras y demostración de salas multijugador.'},
+      {name:'Edición Telcel',url:'https://troca-norte-edicion-telcel.netlify.app/',use:'Advergaming: recorrido con anuncios y puntos de información sobre servicios.'},
+      {name:'Edición Telcel · Muse',url:'https://troca-norte-telcel-muse.netlify.app/',use:'Variante experimental de presentación visual y experiencia de conducción.'},
+      {name:'Edición vuelo y exploración',url:'https://troca-norte-vuelo-preview.netlify.app/',use:'Prototipo de vuelo, exploración de propiedades y espacios interactivos.',extras:[{name:'Castillo interactivo',url:'https://troca-norte-vuelo-preview.netlify.app/?vista=juegos-castillo'},{name:'Mansión virtual',url:'https://troca-norte-vuelo-preview.netlify.app/?lugar=mansion'}]}
+    ],
+    note:'Simulaciones independientes; no usan ubicación real. Las variantes de Telcel son demostrativas, no campañas oficiales ni encargos comerciales.'
   },
   {
     id:'render', name:'Render Lab 3D', category:'Juegos', status:'Laboratorio visual', color:'violet', art:'render',
@@ -33,7 +40,7 @@ export const featured = [
   {
     id:'elephanthia', name:'ElephanthIA', category:'Educación', status:'Piloto de investigación', color:'mint', art:'agents',
     intro:'Aprendizaje adaptativo mediante un sistema de cuatro agentes de IA.',
-    use:'Investigar cómo orientar el estudio y adaptar el seguimiento a los avances de cada estudiante.',
+    use:'Investigar cómo orientar el estudio y adaptar el seguimiento a los avances de cada estudiante. También podría adaptarse a formación de equipos; es una aplicación potencial, no validada.',
     features:['Diagnóstico y tutoría','Evaluación independiente y retención','Diseño del flujo educativo y pruebas de plataforma'],
     stack:['IA aplicada','React','Diseño de agentes','Investigación'],
     note:'Proyecto doctoral en fase piloto, no un producto comercial validado.'
